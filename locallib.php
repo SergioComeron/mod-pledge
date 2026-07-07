@@ -23,6 +23,49 @@
  */
 
 /**
+ * Default data-processing consent text (UDIMA / SMOWL proctoring).
+ *
+ * Se usa como valor por defecto del setting mod_pledge/dataconsent y en el upgrade que
+ * actualiza el texto de las instalaciones que aún tuvieran el placeholder.
+ *
+ * @return string HTML del texto de consentimiento por defecto.
+ */
+function pledge_default_dataconsent() {
+    return '<h4>Información sobre el tratamiento de tus datos personales — '
+        . 'Supervisión remota de exámenes (proctoring)</h4>'
+        . '<p>Para realizar exámenes en línea con supervisión remota (proctoring), tus datos se '
+        . 'tratan conforme al RGPD y a la LOPDGDD.</p>'
+        . '<ul>'
+        . '<li><strong>Responsable:</strong> Universidad a Distancia de Madrid, S.L. (UDIMA) — '
+        . 'NIF B81618894 — Paseo del General Martínez Campos, 5, 28010 Madrid.</li>'
+        . '<li><strong>Delegado de Protección de Datos:</strong> dpd@cef.es.</li>'
+        . '<li><strong>Finalidad:</strong> verificar tu identidad y garantizar la integridad '
+        . 'académica durante el examen, mediante supervisión remota con revisión humana de las '
+        . 'evidencias. No se adoptan decisiones automatizadas con efectos sobre ti (art. 22 RGPD).</li>'
+        . '<li><strong>Datos que se tratan:</strong> imagen y vídeo de tu cámara; imagen de una '
+        . 'segunda cámara (entorno); audio de tu entorno durante la prueba; imagen de tu documento '
+        . 'de identidad; capturas de pantalla y actividad del dispositivo; IP y datos técnicos.</li>'
+        . '<li><strong>Verificación de identidad:</strong> por comparación visual de una persona '
+        . 'entre tu imagen y la foto de tu documento. No se usa reconocimiento facial automatizado '
+        . 'ni se genera modelo o plantilla biométrica (no hay datos del art. 9).</li>'
+        . '<li><strong>Base jurídica:</strong> tu consentimiento (art. 6.1.a RGPD). El examen '
+        . 'supervisado es voluntario: puedes no consentir y examinarte presencialmente, en la misma '
+        . 'convocatoria, sin coste ni penalización.</li>'
+        . '<li><strong>Encargado:</strong> Smiley Owl Tech, S.L. («SMOWL»), CIF B75073452, por '
+        . 'cuenta de UDIMA (contrato de encargo).</li>'
+        . '<li><strong>Ubicación:</strong> evidencias alojadas en AWS dentro de la UE. Sin '
+        . 'transferencias fuera del EEE. No hay cesiones salvo obligación legal.</li>'
+        . '<li><strong>Conservación:</strong> las evidencias se suprimen a los 30 días desde la '
+        . 'calificación definitiva y el cierre de actas, salvo revisión/reclamación/recurso en '
+        . 'curso.</li>'
+        . '<li><strong>Derechos:</strong> acceso, rectificación, supresión, limitación, oposición '
+        . 'y portabilidad en dpd@cef.es. Puedes retirar tu consentimiento en cualquier momento '
+        . 'pasando al examen presencial, sin coste ni penalización. Reclamación ante la AEPD '
+        . '(www.aepd.es).</li>'
+        . '</ul>';
+}
+
+/**
  * Update the calendar entries for this pledge instance.
  *
  * @param stdClass $pledge An pledge object

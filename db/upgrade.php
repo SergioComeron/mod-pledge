@@ -126,5 +126,26 @@ function xmldb_pledge_upgrade($oldversion) {
         upgrade_mod_savepoint(true, 2026070206, 'pledge');
     }
 
+    if ($oldversion < 2026070300) {
+        require_once($CFG->dirroot . '/mod/pledge/locallib.php');
+
+        // Actualiza el texto de consentimiento al oficial de UDIMA, salvo que el administrador
+        // ya lo haya personalizado. El placeholder anterior contenía este marcador entre
+        // corchetes, que el texto real nunca tendría.
+        $current = get_config('mod_pledge', 'dataconsent');
+        if (
+            $current === false || trim((string)$current) === ''
+                || strpos((string)$current, '[Nombre de la institución]') !== false
+        ) {
+            $newtext = pledge_default_dataconsent();
+            set_config('dataconsent', $newtext, 'mod_pledge');
+            // Conserva el nuevo texto en el histórico de versiones para poder recuperarlo.
+            pledge_store_text_version($newtext);
+        }
+
+        // Pledge savepoint reached.
+        upgrade_mod_savepoint(true, 2026070300, 'pledge');
+    }
+
     return true;
 }
