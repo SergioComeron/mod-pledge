@@ -45,6 +45,16 @@ $PAGE->set_heading(format_string($course->fullname));
 
 $contextmodule = context_module::instance($cm->id);
 
+// Registrar que el usuario ha visto la actividad (evento estándar del módulo).
+$event = \mod_pledge\event\course_module_viewed::create([
+    'objectid' => $pledge->id,
+    'context' => $contextmodule,
+]);
+$event->add_record_snapshot('course', $course);
+$event->add_record_snapshot('course_modules', $cm);
+$event->add_record_snapshot('pledge', $pledge);
+$event->trigger();
+
 // Verificar restricción de tiempo solo para estudiantes (no para profesores).
 if (!has_capability('mod/pledge:viewattempts', $contextmodule)) {
     $now = time();
